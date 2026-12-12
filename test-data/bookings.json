@@ -1,0 +1,26 @@
+[
+  {
+    "firstname": "Alice",
+    "lastname": "Anderson",
+    "totalprice": 120,
+    "depositpaid": true,
+    "bookingdates": { "checkin": "2027-01-10", "checkout": "2027-01-15" },
+    "additionalneeds": "Breakfast"
+  },
+  {
+    "firstname": "Bob",
+    "lastname": "Brown",
+    "totalprice": 250,
+    "depositpaid": false,
+    "bookingdates": { "checkin": "2027-02-01", "checkout": "2027-02-07" },
+    "additionalneeds": "Late checkout"
+  },
+  {
+    "firstname": "Carol",
+    "lastname": "Clark",
+    "totalprice": 80,
+    "depositpaid": true,
+    "bookingdates": { "checkin": "2027-03-12", "checkout": "2027-03-14" },
+    "additionalneeds": "None"
+  }
+]

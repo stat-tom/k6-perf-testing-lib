@@ -1,0 +1,55 @@
+name: Performance tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      test:
+        description: Test script to run
+        type: choice
+        default: tests/smoke/smoke-test.js
+        options:
+          - tests/smoke/smoke-test.js
+          - tests/load/booking-read-load.js
+          - tests/load/booking-lifecycle-load.js
+      environment:
+        description: Target environment (dev, local or staging)
+        default: dev
+      base_url:
+        description: Base URL (required for staging)
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  k6:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: grafana/setup-k6-action@v1
+
+      - name: Run k6 test
+        env:
+          ENVIRONMENT: ${{ inputs.environment || 'dev' }}
+          BASE_URL: ${{ inputs.base_url }}
+          ADMIN_USERNAME: ${{ secrets.ADMIN_USERNAME }}
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+        run: |
+          mkdir -p results
+          k6 run \
+            --summary-export results/summary.json \
+            --out json=results/results.json \
+            "${{ inputs.test || 'tests/smoke/smoke-test.js' }}"
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: k6-results
+          path: results/
+          if-no-files-found: ignore

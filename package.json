@@ -1,0 +1,14 @@
+{
+  "name": "k6-perf-testing-lib",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Modular k6 performance testing library for the Restful Booker API",
+  "scripts": {
+    "smoke": "scripts/run-smoke.sh",
+    "load": "scripts/run-load.sh",
+    "load:lifecycle": "scripts/run-load.sh lifecycle",
+    "stress": "scripts/run-stress.sh",
+    "spike": "scripts/run-spike.sh",
+    "soak": "scripts/run-soak.sh"
+  }
+}
