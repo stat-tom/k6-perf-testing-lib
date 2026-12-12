@@ -86,11 +86,15 @@ k6 run tests/smoke/<smoke-test>.js
 k6 run --quiet --vus 1 --duration 10s tests/load/<read-load>.js        # quick check
 THINK_TIME=0.2 k6 run --vus 1 --duration 6s tests/endpoints/<test>.js
 ENVIRONMENT=staging BASE_URL=https://your-api.example.com k6 run tests/load/<test>.js
-scripts/run-load.sh                      # also writes results/*.json
+scripts/run-load.sh                      # also writes results/*.json and results/*-report.html
 ALLOW_HEAVY=true scripts/run-stress.sh   # only against an environment you own
 ```
 
 After changes, run the smoke test plus the changed script briefly (`--vus 1 --duration 5s`) and confirm `checks_failed` is 0%. Do not run full-scale stress/spike/soak against shared or public instances. `results/` contents are git-ignored.
+
+## HTML report
+
+Reports use k6's built-in web dashboard export (no extra dependencies): `scripts/_run.sh` and the CI workflow set `K6_WEB_DASHBOARD=true`, `K6_WEB_DASHBOARD_PORT=-1` (no live server), `K6_WEB_DASHBOARD_PERIOD=2s` and `K6_WEB_DASHBOARD_EXPORT=results/<name>-report.html`. Runs shorter than a couple of periods skip report generation. Keep reports out of git (`results/` is ignored).
 
 ## Environment variables
 

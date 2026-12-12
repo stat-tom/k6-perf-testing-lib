@@ -22,6 +22,14 @@ name="$2"
 shift 2
 
 mkdir -p results
+
+# Self-contained HTML report via k6's built-in web dashboard export.
+# Port -1 disables the live dashboard server; a short period lets brief runs produce a report.
+export K6_WEB_DASHBOARD=true
+export K6_WEB_DASHBOARD_PORT="${K6_WEB_DASHBOARD_PORT:--1}"
+export K6_WEB_DASHBOARD_PERIOD="${K6_WEB_DASHBOARD_PERIOD:-2s}"
+export K6_WEB_DASHBOARD_EXPORT="${K6_WEB_DASHBOARD_EXPORT:-results/${name}-report.html}"
+
 exec k6 run \
   --summary-export "results/${name}-summary.json" \
   --out "json=results/${name}.json" \

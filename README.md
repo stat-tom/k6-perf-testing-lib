@@ -30,7 +30,8 @@ k6 run tests/smoke/smoke-test.js
 k6 run tests/load/booking-read-load.js
 k6 run tests/load/booking-lifecycle-load.js
 
-# Runners that also write results/<name>.json and results/<name>-summary.json
+# Runners that also write results/<name>.json, results/<name>-summary.json
+# and a self-contained HTML report results/<name>-report.html
 scripts/run-smoke.sh
 scripts/run-load.sh lifecycle
 
@@ -61,6 +62,17 @@ The public Restful Booker instance is shared, resets periodically and is not a p
 
 Besides k6's built-in metrics: `booking_created`, `booking_retrieved`, `booking_updated`, `booking_deleted`, `auth_failures`, `booking_creation_duration`, `booking_update_duration`.
 
+## HTML report
+
+The `scripts/run-*.sh` runners write `results/<name>-report.html` using k6's built-in [web dashboard export](https://grafana.com/docs/k6/latest/results-output/web-dashboard/): a single offline file with charts for request duration, throughput, VUs and checks. Open it in any browser. To produce it with a plain `k6 run`:
+
+```bash
+K6_WEB_DASHBOARD=true K6_WEB_DASHBOARD_PORT=-1 K6_WEB_DASHBOARD_PERIOD=2s \
+K6_WEB_DASHBOARD_EXPORT=results/report.html k6 run tests/smoke/smoke-test.js
+```
+
+Use `K6_WEB_DASHBOARD_PORT=5665` instead of `-1` to also watch the live dashboard at <http://localhost:5665> during the run. Very short runs may not contain enough data for a report.
+
 ## CI
 
-[.github/workflows/performance-tests.yml](.github/workflows/performance-tests.yml) runs the smoke test on pull requests and pushes, and any smoke/load script on demand, uploading the JSON results as an artifact.
+[.github/workflows/performance-tests.yml](.github/workflows/performance-tests.yml) runs the smoke test on pull requests and pushes, and any smoke/load script on demand, uploading the JSON results and the HTML report (`results/report.html`) as an artifact.

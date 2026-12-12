@@ -37,6 +37,10 @@ jobs:
         env:
           ENVIRONMENT: ${{ inputs.environment || 'dev' }}
           BASE_URL: ${{ inputs.base_url }}
+          K6_WEB_DASHBOARD: 'true'
+          K6_WEB_DASHBOARD_PORT: '-1'
+          K6_WEB_DASHBOARD_PERIOD: '2s'
+          K6_WEB_DASHBOARD_EXPORT: results/report.html
           ADMIN_USERNAME: ${{ secrets.ADMIN_USERNAME }}
           ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
         run: |
